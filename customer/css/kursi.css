@@ -408,6 +408,19 @@
     z-index: 80;
     padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
+  .seat-summary-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+  }
+  .seat-summary #continueBtn {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 280px);
+    min-height: 48px;
+    justify-content: center;
+    box-shadow: none !important;
+  }
 }
 
 
