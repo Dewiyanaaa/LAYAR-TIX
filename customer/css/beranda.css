@@ -62,12 +62,8 @@ body {
   display: flex;
   justify-content: center;
   overflow-x: hidden;
-  background-color: var(--bg-void);
-  background-image: 
-    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(158, 25, 52, 0.28), transparent 75%),
-    radial-gradient(ellipse 60% 50% at 85% 90%, rgba(255, 211, 92, 0.10), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 15% 50%, rgba(91, 11, 29, 0.22), transparent 65%),
-    linear-gradient(180deg, #140409 0%, #0D0306 100%);
+  background-color: var(--lt-bg, #F8F0E5);
+  background-image: none;
   background-attachment: fixed;
   position: relative;
   color: var(--text-primary);
@@ -484,7 +480,10 @@ body::before {
 .bottom-nav {
   position: fixed;
   bottom: 0; left: 0; right: 0;
-  height: var(--bottom-h);
+  height: auto;
+  min-height: var(--bottom-h);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  gap: 8px;
   background: rgba(10,10,15,0.98);
   backdrop-filter: blur(20px);
   border-top: 1px solid var(--border);
@@ -509,11 +508,23 @@ body::before {
   transition: all 0.2s;
   text-decoration: none;
   color: var(--muted);
-  border: none;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 12px;
   background: none;
   font-family: 'Inter', sans-serif;
 }
-.nav-tab.active { color: var(--gold); }
+.nav-tab:focus-visible {
+  outline: 2px solid var(--gold, #A65F70);
+  outline-offset: 2px;
+}
+.nav-tab:not(.active) {
+  background: transparent !important;
+}
+.nav-tab.active {
+  color: var(--gold);
+  background: rgba(255, 255, 255, 0.12);
+}
 .nav-tab.active svg { color: var(--gold); stroke: var(--gold); }
 .nav-tab:hover:not(.active) { color: #ffffff; }
 .nav-tab:hover:not(.active) svg { color: #ffffff; }
@@ -521,6 +532,29 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+@media (max-width: 480px) {
+  html, body {
+    overflow-x: hidden;
+  }
+  .bottom-nav {
+    height: auto;
+    min-height: var(--bottom-h);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .nav-tab {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 11px;
+  }
+  .nav-tab svg {
+    width: 22px;
+    height: 22px;
+  }
+  .section-title {
+    font-size: 18px;
+  }
 }
 
 /* ── MOBILE BOTTOM NAV: Hanya Ikon Tanpa Teks ── */

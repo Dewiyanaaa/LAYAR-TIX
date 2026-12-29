@@ -32,9 +32,13 @@ html[data-lt-theme="amber_terracotta"] .time-pill,
 html[data-lt-theme="amber_terracotta"] .tab,
 html[data-lt-theme="amber_terracotta"] .filter-chip,
 html[data-lt-theme="amber_terracotta"] select,
-html[data-lt-theme="amber_terracotta"] .desktop-nav-link,
-html[data-lt-theme="amber_terracotta"] .nav-tab {
+html[data-lt-theme="amber_terracotta"] .desktop-nav-link {
   border: 2px solid #8A4B20 !important;
+}
+
+html[data-lt-theme="amber_terracotta"] .bottom-nav .nav-tab {
+  border: none !important;
+  box-shadow: none !important;
 }
 
 html[data-lt-theme="amber_terracotta"] .btn-primary,
@@ -104,4 +108,27 @@ html[data-lt-theme="amber_terracotta"] select {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
   opacity: 1 !important;
+}
+
+/* Navigasi bawah lebih kecil, tanpa garis pinggir (semua tema) */
+@media (max-width: 767px) {
+  html body .bottom-nav.bottom-nav {
+    min-height: 0 !important;
+    padding: 4px 12px calc(4px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 6px !important;
+  }
+  html body .bottom-nav.bottom-nav .nav-tab:not(#_) {
+    min-height: 44px !important;
+    padding: 4px !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 10px !important;
+  }
+  html body .bottom-nav.bottom-nav .nav-tab:not(#_):not(.active) {
+    background: transparent !important;
+  }
+  html body .bottom-nav.bottom-nav .nav-tab:not(#_) svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
 }

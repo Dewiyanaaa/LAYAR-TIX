@@ -5,14 +5,14 @@
    ========================================================================== */
 
 :root {
-  --bg-main: #0D0306;
+  --bg-main: var(--lt-bg, #F8F0E5);
   --bg-card: rgba(36, 8, 17, 0.92);
   --border-subtle: rgba(255, 211, 92, 0.22);
   --border-focus: rgba(255, 211, 92, 0.6);
   --gold-primary: #A65F70;
   --rose-gold: #A65F70;
-  --crimson-start: #9E1934;
-  --crimson-end: #5B0B1D;
+  --crimson-start: var(--lt-accent, #082052);
+  --crimson-end: var(--lt-sub, #15326E);
   --text-main: #FFF9EE;
   --text-muted: #E2C7A8;
   --btn-gold-grad: linear-gradient(135deg, #A65F70 0%, #A65F70 50%, #A65F70 100%);

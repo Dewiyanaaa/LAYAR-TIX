@@ -396,4 +396,16 @@
 .seat-price-label { font-size: 11px; color: var(--text-secondary); }
 .seat-price-value { font-size: 19px; font-weight: 800; color: var(--gold-light); text-shadow: 0 0 10px rgba(255, 211, 92, 0.4); }
 
+@media (max-width: 480px) {
+  html, body {
+    overflow-x: hidden;
+  }
+  .seat-summary {
+    position: sticky;
+    bottom: 0;
+    z-index: 80;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 
