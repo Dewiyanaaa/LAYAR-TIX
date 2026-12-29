@@ -25,6 +25,7 @@ const QUICK_CHIPS = [
    ══════════════════════════════════════════════════════════ */
 const SHORTCUT_MAP = {
   brp: 'berapa', gmn: 'gimana', batalin: 'batal', diskn: 'diskon', ttg: 'tentang',
+  hrg: 'harga', cr: 'cara', sldo: 'saldo', q: 'saya', mw: 'mau', btl: 'batal', udh: 'sudah', enk: 'enak', sp: 'siapa',
   // Subjek & Orang
   'sy': 'saya', 'ak': 'saya', 'aku': 'saya', 'gw': 'saya', 'gua': 'saya', 'gue': 'saya', 'w': 'saya',
   'km': 'kamu', 'kmu': 'kamu', 'lu': 'kamu', 'loe': 'kamu', 'lo': 'kamu',
@@ -74,12 +75,16 @@ const SHORTCUT_MAP = {
 function normalize(text) {
   let t = (text || '')
     .toLowerCase()
+    .replace(/([a-z])\1{2,}/g, '$1')
     .replace(/[^\w\s&]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
-  // Pemetaan token per kata
-  t = t.split(' ').map(w => SHORTCUT_MAP[w] || w).join(' ');
+  // Pemetaan token per kata (termasuk akhiran -nya / -ku)
+  t = t.split(' ').map(w => {
+    const base = w.replace(/(nya|ku)$/, '');
+    return SHORTCUT_MAP[w] || SHORTCUT_MAP[base] || base || w;
+  }).join(' ');
 
   // Perapihan frase gabungan umum
   t = t.replace(/\bdi\s+mana\b/g, 'dimana');
