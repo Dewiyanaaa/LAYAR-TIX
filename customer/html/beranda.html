@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/beranda.css" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/moka-theme.css?v=3">
 </head>
 
 <body>
@@ -21,8 +22,8 @@
           <div class="header-logo" onclick="window.location.href='beranda.html'">LAYARTIX</div>
           <!-- Desktop Nav -->
           <nav class="desktop-nav">
-          <a href="beranda.html" class="desktop-nav-link active">LayarTix Beranda</a>
-          <a href="fnb.html" class="desktop-nav-link ">LayarTix Kantin F&amp;B</a>
+          <a href="beranda.html" class="desktop-nav-link active">Beranda</a>
+          <a href="fnb.html" class="desktop-nav-link ">Pesan Makanan</a>
           <a href="tiket.html" class="desktop-nav-link ">Tiket Anda</a>
           <a href="akun.html" class="desktop-nav-link ">Akun</a>
         </nav>
@@ -59,25 +60,7 @@
         </div>
       </div>
 
-      <!-- SEARCH BAR TERPADU (FILM & MALL) -->
-      <div class="search-unified-wrapper">
-        <div class="search-unified-box">
-          <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="unifiedSearchInput" class="search-unified-input"
-                 placeholder="Cari judul film atau nama mall/bioskop..." autocomplete="off" />
-          <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearUnifiedSearch()" title="Hapus pencarian">&times;</button>
-        </div>
-      </div>
-
-      <!-- CONTAINER HASIL PENCARIAN LIVE -->
-      <div id="unifiedSearchResults" class="search-results-container">
-        <!-- Hasil pencarian film & mall akan diinjeksi via JavaScript -->
-      </div>
-
-      <!-- KONTEN DEFAULT BERANDA (Disembunyikan saat pencarian aktif) -->
+      <!-- KONTEN DEFAULT BERANDA -->
       <div id="defaultHomeContent">
         <!-- HERO CAROUSEL & PARTNER BANNER -->
         <div class="hero-wrap" id="heroWrap">
@@ -90,16 +73,20 @@
           </div>
         </div>
 
-        <!-- Quick genre filters -->
-        <div style="padding:16px 16px 0">
-          <div class="quick-filters" id="genreFilters">
-            <button class="filter-chip active" onclick="filterByGenre('all',this)"> Semua</button>
-            <button class="filter-chip" onclick="filterByGenre('Aksi',this)">Aksi</button>
-            <button class="filter-chip" onclick="filterByGenre('Horor',this)"> Horor</button>
-            <button class="filter-chip" onclick="filterByGenre('Drama',this)"> Drama</button>
-            <button class="filter-chip" onclick="filterByGenre('Romantis',this)">Romantis</button>
-            <button class="filter-chip" onclick="filterByGenre('Sci-Fi',this)"> Sci-Fi</button>
-            <button class="filter-chip" onclick="filterByGenre('Komedi',this)"> Komedi</button>
+        <!-- Quick genre filter (Dropdown List) -->
+        <div class="genre-filter-wrap">
+          <label for="genreSelect" class="genre-list-label">Genre Film</label>
+          <div class="genre-select-box">
+            <select id="genreSelect" class="genre-select" onchange="filterByGenre(this.value)" aria-label="Pilih Genre Film">
+              <option value="all" selected>Semua Genre</option>
+              <option value="Aksi">Aksi</option>
+              <option value="Horor">Horor</option>
+              <option value="Drama">Drama</option>
+              <option value="Romantis">Romantis</option>
+              <option value="Sci-Fi">Sci-Fi</option>
+              <option value="Komedi">Komedi</option>
+            </select>
+            <span class="genre-select-arrow" aria-hidden="true">▼</span>
           </div>
         </div>
 
@@ -115,7 +102,7 @@
         <!-- COMING SOON -->
         <div style="padding:20px 16px 8px">
           <div class="section-title">
-             Akan Tayangg
+             Akan Tayang
             <span class="section-sub" id="comingSoonCount"></span>
           </div>
         </div>
@@ -191,7 +178,7 @@
 
   <!-- MOVIE DETAIL BOTTOM SHEET / MODAL -->
   <div class="modal-overlay" id="movieModal">
-    <div class="modal md:max-w-3xl lg:max-w-4xl" style="max-height:90vh;border-radius:24px;overflow:hidden;background:#10111a;border:1px solid rgba(255,255,255,0.1)">
+    <div class="modal md:max-w-3xl lg:max-w-4xl" style="max-height:90vh;border-radius:24px;overflow:hidden;background:linear-gradient(180deg, #240811 0%, #15040A 100%);border:1px solid rgba(255, 211, 92, 0.35);box-shadow:0 24px 60px rgba(0,0,0,0.9), 0 0 40px rgba(158, 25, 52, 0.25);">
       <div class="modal-handle"></div>
       <div id="movieModalContent"></div>
     </div>
@@ -223,7 +210,7 @@
     </div>
   </div>
 
-  <script src="../../data.js"></script>
+  <script src="../../data.js?v=3"></script>
   <script src="../js/beranda.js"></script>
 </body>
 

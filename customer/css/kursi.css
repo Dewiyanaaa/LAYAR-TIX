@@ -201,7 +201,7 @@
   width: 24px;
   font-size: 12px;
   font-weight: 800;
-  color: var(--gold, #ffd700);
+  color: var(--gold, #A65F70);
   flex-shrink: 0;
   text-align: center;
   text-shadow: 0 2px 4px rgba(0,0,0,0.8);
@@ -249,18 +249,18 @@
 .row-wrap.zone-front .seat.available {
   background: rgba(245, 158, 11, 0.18);
   border: 1px solid rgba(245, 158, 11, 0.45);
-  color: #fde68a;
+  color: #A65F70;
   cursor: pointer !important;
   pointer-events: auto !important;
 }
 .row-wrap.zone-front .seat.available:hover {
   background: rgba(245, 158, 11, 0.45);
-  border-color: #f59e0b;
+  border-color: #A65F70;
   color: #ffffff;
   transform: translateY(-2px);
 }
 .row-wrap.zone-front .row-label {
-  color: #f59e0b;
+  color: #A65F70;
 }
 
 /* Barisan Tengah (C, D, E): Zona Ideal / Akustik & Pandangan Terbaik (Hijau Zamrud) */

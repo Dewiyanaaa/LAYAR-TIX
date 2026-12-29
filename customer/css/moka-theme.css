@@ -1,0 +1,107 @@
+/* Tema Moka (amber_terracotta) - Kontras & Border Kontrol */
+html[data-lt-theme="amber_terracotta"] #movieModalContent > div:first-child *:not(img) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+html[data-lt-theme="amber_terracotta"] #movieModalContent > div:first-child button {
+  background: rgba(0, 0, 0, 0.65) !important;
+  border: 2px solid #F2B56B !important;
+}
+
+html[data-lt-theme="amber_terracotta"] #movieModal #modalTabInfo > div:nth-child(2) > div,
+html[data-lt-theme="amber_terracotta"] #movieModal #modalTabInfo > div:nth-child(2) > div * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+html[data-lt-theme="amber_terracotta"] #movieModal #modalTabInfo > div:first-child,
+html[data-lt-theme="amber_terracotta"] #movieModal #modalTabInfo > div:first-child *,
+html[data-lt-theme="amber_terracotta"] #movieModal #modalTabInfo > div:nth-child(3),
+html[data-lt-theme="amber_terracotta"] #movieModal #modalTabInfo > div:nth-child(3) * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+}
+
+html[data-lt-theme="amber_terracotta"] button,
+html[data-lt-theme="amber_terracotta"] .date-tab,
+html[data-lt-theme="amber_terracotta"] .time-pill,
+html[data-lt-theme="amber_terracotta"] .tab,
+html[data-lt-theme="amber_terracotta"] .filter-chip,
+html[data-lt-theme="amber_terracotta"] select,
+html[data-lt-theme="amber_terracotta"] .desktop-nav-link,
+html[data-lt-theme="amber_terracotta"] .nav-tab {
+  border: 2px solid #8A4B20 !important;
+}
+
+html[data-lt-theme="amber_terracotta"] .btn-primary,
+html[data-lt-theme="amber_terracotta"] .btn-movie-action-primary,
+html[data-lt-theme="amber_terracotta"] [type="submit"],
+html[data-lt-theme="amber_terracotta"] .date-tab.active,
+html[data-lt-theme="amber_terracotta"] .time-pill.active,
+html[data-lt-theme="amber_terracotta"] .tab.active,
+html[data-lt-theme="amber_terracotta"] .filter-chip.active,
+html[data-lt-theme="amber_terracotta"] .desktop-nav-link.active,
+html[data-lt-theme="amber_terracotta"] .nav-tab.active {
+  background: #5A2E17 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 2px solid #F2B56B !important;
+  opacity: 1 !important;
+}
+
+html[data-lt-theme="amber_terracotta"] .btn-primary *,
+html[data-lt-theme="amber_terracotta"] .date-tab.active *,
+html[data-lt-theme="amber_terracotta"] .time-pill.active *,
+html[data-lt-theme="amber_terracotta"] .tab.active *,
+html[data-lt-theme="amber_terracotta"] .desktop-nav-link.active *,
+html[data-lt-theme="amber_terracotta"] .nav-tab.active * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+html[data-lt-theme="amber_terracotta"] .delivery-tracker {
+  background: #FFFFFF !important;
+  border: 1px solid #E3CDB5 !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+html[data-lt-theme="amber_terracotta"] .delivery-tracker * {
+  color: #2B1608 !important;
+  -webkit-text-fill-color: #2B1608 !important;
+  opacity: 1 !important;
+}
+
+html[data-lt-theme="amber_terracotta"] .delivery-tracker .fnb-progress-steps,
+html[data-lt-theme="amber_terracotta"] .delivery-tracker .fnb-progress-steps span {
+  font-size: 13px !important;
+}
+
+html[data-lt-theme="amber_terracotta"] .delivery-tracker .btn-danger,
+html[data-lt-theme="amber_terracotta"] .delivery-tracker button[onclick*="cancel"] {
+  background: #FFFFFF !important;
+  color: #9B2C1F !important;
+  -webkit-text-fill-color: #9B2C1F !important;
+  border: 1.5px solid #9B2C1F !important;
+}
+
+html[data-lt-theme="amber_terracotta"] .app-header *,
+html[data-lt-theme="amber_terracotta"] .bottom-nav *,
+html[data-lt-theme="amber_terracotta"] .date-tab:not(.active) *,
+html[data-lt-theme="amber_terracotta"] .cinema-card *,
+html[data-lt-theme="amber_terracotta"] .fnb-order-card *,
+html[data-lt-theme="amber_terracotta"] .ticket-card *,
+html[data-lt-theme="amber_terracotta"] .delivery-tracker *,
+html[data-lt-theme="amber_terracotta"] .chatbot-entry-card *,
+html[data-lt-theme="amber_terracotta"] input,
+html[data-lt-theme="amber_terracotta"] textarea,
+html[data-lt-theme="amber_terracotta"] select {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+}

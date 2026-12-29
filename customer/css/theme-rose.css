@@ -1,0 +1,77 @@
+/* LayarTix Clean Theme Foundation & Rose Preset (#CB7087, #EDBECA, #FFD6DC, #FFF1E4) */
+:root {
+  --lt-bg: #FFF1E4;
+  --lt-surface: #FFD6DC;
+  --lt-surface-alt: #EDBECA;
+  --lt-primary: #CB7087;
+  --lt-ink: #141419;
+  --lt-on-primary: #141419;
+  --lt-border: rgba(20, 20, 25, 0.22);
+}
+
+:root[data-lt-theme="rose"] body,
+:root[data-lt-theme="rose"] .app-frame {
+  background: var(--lt-bg) !important;
+  background-image: none !important;
+  color: var(--lt-ink) !important;
+}
+
+:root[data-lt-theme="rose"] .app-header,
+:root[data-lt-theme="rose"] .bottom-nav {
+  background: var(--lt-surface) !important;
+  border-color: var(--lt-border) !important;
+  color: var(--lt-ink) !important;
+}
+
+:root[data-lt-theme="rose"] .card,
+:root[data-lt-theme="rose"] .movie-card,
+:root[data-lt-theme="rose"] .modal,
+:root[data-lt-theme="rose"] .menu-item-row,
+:root[data-lt-theme="rose"] .wallet-card,
+:root[data-lt-theme="rose"] .profile-card,
+:root[data-lt-theme="rose"] .cinema-card,
+:root[data-lt-theme="rose"] .fnb-card,
+:root[data-lt-theme="rose"] .fnb-item,
+:root[data-lt-theme="rose"] .ticket-card,
+:root[data-lt-theme="rose"] .ticket-stub,
+:root[data-lt-theme="rose"] .history-card,
+:root[data-lt-theme="rose"] .seat-summary,
+:root[data-lt-theme="rose"] #spillBillSection,
+:root[data-lt-theme="rose"] #inlineFnbSection,
+:root[data-lt-theme="rose"] #ageValidationSection {
+  background: var(--lt-surface) !important;
+  background-image: none !important;
+  color: var(--lt-ink) !important;
+  border-color: var(--lt-border) !important;
+}
+
+:root[data-lt-theme="rose"] .btn-primary,
+:root[data-lt-theme="rose"] [type="submit"],
+:root[data-lt-theme="rose"] .tab.active,
+:root[data-lt-theme="rose"] .desktop-nav-link.active,
+:root[data-lt-theme="rose"] [data-lt-theme-btn="rose"] {
+  background: var(--lt-primary) !important;
+  background-image: none !important;
+  color: var(--lt-on-primary) !important;
+  border-color: var(--lt-primary) !important;
+}
+
+:root[data-lt-theme="rose"] .badge,
+:root[data-lt-theme="rose"] .btn-outline,
+:root[data-lt-theme="rose"] .btn-danger,
+:root[data-lt-theme="rose"] .filter-chip,
+:root[data-lt-theme="rose"] .tab {
+  background: var(--lt-surface-alt) !important;
+  background-image: none !important;
+  color: var(--lt-ink) !important;
+  border-color: var(--lt-border) !important;
+}
+
+:root[data-lt-theme="rose"] button:disabled,
+:root[data-lt-theme="rose"] [aria-disabled="true"],
+:root[data-lt-theme="rose"] [data-age-locked="true"],
+:root[data-lt-theme="rose"] .is-age-locked {
+  opacity: 0.45 !important;
+  pointer-events: none !important;
+  cursor: not-allowed !important;
+}

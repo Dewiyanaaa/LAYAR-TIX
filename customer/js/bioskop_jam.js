@@ -457,7 +457,7 @@ function toggleSpoilerReveal(revId) {
     if (btnEl) {
       btnEl.innerHTML = '👁️ Buka Spoiler';
       btnEl.style.background = 'rgba(245, 158, 11, 0.25)';
-      btnEl.style.borderColor = '#fbbf24';
+      btnEl.style.borderColor = '#A65F70';
       btnEl.style.color = '#fef3c7';
     }
   }

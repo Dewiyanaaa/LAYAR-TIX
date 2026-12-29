@@ -102,7 +102,7 @@ function evaluatePasswordStrength(val) {
   const levels = [
     { width: '0%', color: '#ef4444', text: '' },
     { width: '25%', color: '#ef4444', text: 'Kekuatan: Lemah' },
-    { width: '50%', color: '#f59e0b', text: 'Kekuatan: Sedang' },
+    { width: '50%', color: '#A65F70', text: 'Kekuatan: Sedang' },
     { width: '75%', color: '#22c55e', text: 'Kekuatan: Kuat' },
     { width: '100%', color: '#16a34a', text: 'Kekuatan: Sangat Kuat' }
   ];

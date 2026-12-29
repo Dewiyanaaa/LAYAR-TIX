@@ -13,6 +13,7 @@
       align-items: flex-start;
     }
   </style>
+  <link rel="stylesheet" href="../css/moka-theme.css">
 </head>
 
 <body>
@@ -29,8 +30,8 @@
           </button>
           <div class="header-logo" onclick="window.location.href='beranda.html'">LAYARTIX</div>
           <nav class="desktop-nav">
-          <a href="beranda.html" class="desktop-nav-link ">LayarTix Beranda</a>
-          <a href="fnb.html" class="desktop-nav-link ">LayarTix Kantin F&amp;B</a>
+          <a href="beranda.html" class="desktop-nav-link ">Beranda</a>
+          <a href="fnb.html" class="desktop-nav-link ">Pesan Makanan</a>
           <a href="tiket.html" class="desktop-nav-link active">Tiket Anda</a>
           <a href="akun.html" class="desktop-nav-link ">Akun</a>
         </nav>
@@ -415,6 +416,28 @@
 
   <script src="../../data.js"></script>
   <script src="../js/tiket.js"></script>
+  <script>
+    // Tampilkan badge per kursi "Wajib Cek Identitas 18+ di Pintu Studio" pada tiket rombongan
+    (function injectPerSeatIdBadges() {
+      const renderBadges = () => {
+        if (typeof LT === 'undefined' || typeof LT.getBookings !== 'function') return;
+        const bookings = LT.getBookings();
+        document.querySelectorAll('.ticket-card').forEach((card, idx) => {
+          if (card.querySelector('.per-seat-id-badges')) return;
+          const b = bookings[idx];
+          if (!b || !b.seats || b.seats.length <= 1) return;
+          const wrap = document.createElement('div');
+          wrap.className = 'per-seat-id-badges';
+          wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,211,92,0.25);';
+          wrap.innerHTML = b.seats.map(seat =>
+            `<span class="badge badge-yellow" style="font-size:10px;padding:3px 8px;">Kursi ${seat}: Wajib Cek Identitas 18+ di Pintu Studio</span>`
+          ).join('');
+          card.appendChild(wrap);
+        });
+      };
+      setTimeout(renderBadges, 250);
+    })();
+  </script>
 </body>
 
 </html>

@@ -5,8 +5,8 @@
 
 :root {
   --bg-cinematic: #07090e;
-  --gold-primary: #ffd700;
-  --rose-gold: #f59e0b;
+  --gold-primary: #A65F70;
+  --rose-gold: #A65F70;
   --crimson-accent: #e63946;
   --text-muted: rgba(255, 255, 255, 0.65);
 }
@@ -95,7 +95,7 @@ body, html {
     135deg,
     #ffffff 0%,
     #ffeaa7 20%,
-    #ffd700 40%,
+    #A65F70 40%,
     #f39c12 60%,
     #e63946 85%,
     #ff7675 100%
@@ -177,7 +177,7 @@ body, html {
 .progress-bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #e63946, #ffd700, #ffeaa7);
+  background: linear-gradient(90deg, #e63946, #A65F70, #ffeaa7);
   box-shadow: 0 0 14px rgba(255, 215, 0, 0.8), 0 0 4px #e63946;
   border-radius: 6px;
   animation: progressFill 6s cubic-bezier(0.25, 1, 0.5, 1) forwards;

@@ -80,52 +80,65 @@ function autoExpirePassedTickets() {
 // Showtime Countdown & Notification Helpers
 
 // In-Seat F&B Delivery Progress Simulator (Real-time tracking: Sedang Disiapkan -> Dalam Perjalanan -> Selesai Diantar)
+const LT_COURIER_NAMES = ['Dewi', 'Rei', 'Aulia', 'Stefani', 'Ana'];
+function getCourierName(orderOrBooking) {
+  if (!orderOrBooking) return LT_COURIER_NAMES[0];
+  if (orderOrBooking.courierName) return orderOrBooking.courierName;
+  const seedStr = String(orderOrBooking.id || orderOrBooking.orderedAt || orderOrBooking.paidAt || '0');
+  let hash = 0;
+  for (let i = 0; i < seedStr.length; i++) hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+  const name = LT_COURIER_NAMES[Math.abs(hash) % LT_COURIER_NAMES.length];
+  orderOrBooking.courierName = name;
+  return name;
+}
+
 function getDeliveryProgress(orderOrBooking) {
   const orderTimeStr = orderOrBooking.deliveryStatusTime || orderOrBooking.orderedAt || orderOrBooking.paidAt || new Date().toISOString();
   const orderTime = new Date(orderTimeStr).getTime();
   const elapsedMinutes = Math.max(0, (Date.now() - orderTime) / 60000);
+  const isPickup = orderOrBooking.deliveryType && orderOrBooking.deliveryType !== 'in_seat';
+  const courier = isPickup ? '' : getCourierName(orderOrBooking);
 
-  // Simulation timeline:
-  // 0 - 2 mins: Sedang Disiapkan di Kantin F&B
-  // 2 - 5 mins: Dalam Perjalanan Pengantaran ke Kursi Studio
-  // > 5 mins: Selesai Diantar ke Kursi Penonton
   if (elapsedMinutes < 2) {
     return {
       step: 1,
       progressPercent: 35,
-      statusText: 'Sedang Disiapkan di Dapur Kantin',
+      statusText: isPickup ? 'Pesanan Sedang Disiapkan di Counter' : 'Sedang Disiapkan di Dapur Kantin',
       badgeText: 'DISIAPKAN',
       badgeBg: 'rgba(52, 211, 153, 0.16)',
       badgeColor: '#34d399',
       borderColor: 'rgba(52, 211, 153, 0.4)',
-      barGradient: 'linear-gradient(90deg, #34d399, #ffd35c)',
-      estMinutes: '3-4 menit lagi tiba',
+      barGradient: 'linear-gradient(90deg, #34d399, #A65F70)',
+      estMinutes: isPickup ? 'Siap dalam 2-3 menit' : '10 menit setelah film dimulai',
+      courierName: courier,
       icon: '🍿'
     };
   } else if (elapsedMinutes < 5) {
     return {
       step: 2,
       progressPercent: 75,
-      statusText: 'Petugas Menuju ke Kursi Studio Anda',
-      badgeText: 'DALAM PENGANTARAN',
+      statusText: isPickup ? 'Pesanan Siap Diambil di Counter Kantin' : `Diantar oleh ${courier} menuju kursi Anda`,
+      badgeText: isPickup ? 'SIAP DIAMBIL' : `DIANTAR OLEH ${courier.toUpperCase()}`,
       badgeBg: 'rgba(251, 191, 36, 0.16)',
-      badgeColor: '#fbbf24',
+      badgeColor: '#A65F70',
       borderColor: 'rgba(251, 191, 36, 0.4)',
-      barGradient: 'linear-gradient(90deg, #fbbf24, #ffd35c)',
-      estMinutes: 'Tiba sesaat lagi (~1 mnt)',
+      barGradient: 'linear-gradient(90deg, #A65F70, #A65F70)',
+      estMinutes: isPickup ? 'Silakan ambil di Counter' : '10 menit setelah film dimulai',
+      courierName: courier,
       icon: '🚀'
     };
   } else {
     return {
       step: 3,
       progressPercent: 100,
-      statusText: 'Makanan Berhasil Diantar ke Kursi',
-      badgeText: 'SELESAI DIANTAR',
-      badgeBg: 'rgba(52, 211, 153, 0.22)',
-      badgeColor: '#34d399',
-      borderColor: 'rgba(52, 211, 153, 0.45)',
-      barGradient: 'linear-gradient(90deg, #34d399, #10b981)',
-      estMinutes: 'Selamat menikmati film!',
+      statusText: isPickup ? 'Pesanan Sudah Diambil di Counter' : `Sampai di Kursi, diantar oleh ${courier}`,
+      badgeText: isPickup ? 'SUDAH DIAMBIL' : 'SAMPAI DI KURSI',
+      badgeBg: 'var(--lt-accent)',
+      badgeColor: 'var(--lt-accent-text)',
+      borderColor: 'var(--lt-border)',
+      barGradient: 'var(--lt-accent)',
+      estMinutes: isPickup ? 'Terima kasih!' : 'Selamat menikmati film!',
+      courierName: courier,
       icon: '✅'
     };
   }
@@ -340,11 +353,11 @@ function renderList(containerId, bookings, fnbOrders, isActive) {
   if (isActive && fnbOrders && fnbOrders.length > 0) {
     html += `
     <div style="grid-column: 1 / -1; width: 100%; margin-bottom: 6px;">
-      <div style="padding: 0 16px 8px; font-size: 14px; font-weight: 800; color: var(--gold, #ffd700); display: flex; align-items: center; justify-content: space-between; letter-spacing: 0.02em;">
+      <div style="padding: 0 16px 8px; font-size: 14px; font-weight: 800; color: var(--gold, #A65F70); display: flex; align-items: center; justify-content: space-between; letter-spacing: 0.02em;">
         <span style="display: inline-flex; align-items: center; gap: 8px;">
           <span style="font-size: 17px;">🍿</span>
           <span>Pesanan &amp; Antar Kursi F&amp;B</span>
-          <span style="font-size: 11px; background: rgba(245, 194, 66, 0.15); border: 1px solid rgba(245, 194, 66, 0.35); padding: 2px 8px; border-radius: 12px; color: var(--gold, #ffd700);">${fnbOrders.length} Pesanan</span>
+          <span style="font-size: 11px; background: rgba(245, 194, 66, 0.15); border: 1px solid rgba(245, 194, 66, 0.35); padding: 2px 8px; border-radius: 12px; color: var(--gold, #A65F70);">${fnbOrders.length} Pesanan</span>
         </span>
       </div>
     </div>`;
@@ -404,12 +417,13 @@ function renderList(containerId, bookings, fnbOrders, isActive) {
             </span>
             <span class="fnb-progress-eta">Est: ${statusInfo.estMinutes}</span>
           </div>
+          ${o.deliveryType === 'in_seat' && statusInfo.courierName ? `<div style="font-size:11px;font-weight:600;margin-bottom:4px;">Pengantar: ${statusInfo.courierName}</div>` : ''}
           <div class="fnb-progress-bar-wrap">
             <div class="fnb-progress-bar-fill" style="width:${statusInfo.progressPercent}%;background:${statusInfo.barGradient};"></div>
           </div>
-          <div class="fnb-progress-steps">
+          <div class="fnb-progress-steps" style="font-size:12px;font-weight:600;opacity:1;">
             <span class="${statusInfo.step >= 1 ? 'fnb-step-active' : ''}">1. Disiapkan di Kantin</span>
-            <span class="${statusInfo.step >= 2 ? 'fnb-step-active' : ''}">2. Diantar Petugas</span>
+            <span class="${statusInfo.step >= 2 ? 'fnb-step-active' : ''}">${o.deliveryType === 'in_seat' && statusInfo.courierName ? '2. Diantar Petugas (' + statusInfo.courierName + ')' : '2. Siap Diambil'}</span>
             <span class="${statusInfo.step >= 3 ? 'fnb-step-done' : ''}">3. Sampai di Kursi</span>
           </div>
         </div>
@@ -458,7 +472,7 @@ function renderList(containerId, bookings, fnbOrders, isActive) {
 
         <!-- Tombol Aksi Pesanan F&B -->
         <div class="fnb-card-actions">
-          <button class="btn-fnb-qr" onclick="showFnbQr('${o.id}')">
+          <button class="btn-fnb-qr" onclick="showFnbQr('${o.id}')" style="background:var(--lt-accent);background-image:none;color:var(--lt-accent-text);border:1px solid var(--lt-border)">
             <span>📱</span>
             <span>QR Validasi Petugas</span>
           </button>
@@ -503,6 +517,10 @@ function renderList(containerId, bookings, fnbOrders, isActive) {
   }
 
   container.innerHTML = html;
+  if (typeof window.ltEnsureReadableText === 'function') {
+    requestAnimationFrame(window.ltEnsureReadableText);
+    setTimeout(window.ltEnsureReadableText, 0);
+  }
 
   // Generate QR mini untuk setiap tiket aktif secara aman (hanya jika sudah lunas / bukan pending)
   if (bookings && bookings.length > 0) {
@@ -687,7 +705,7 @@ function ticketCardHTML(b) {
           </div>
           <div style="font-size:9px;color:#64748b;text-align:center">QR Code Dinonaktifkan</div>
         ` : (isPendingPayment ? `
-          <div style="font-size:11px;font-weight:700;color:#f59e0b;text-align:center;padding:12px 6px">
+          <div style="font-size:11px;font-weight:700;color:#A65F70;text-align:center;padding:12px 6px">
             MENUNGGU BAYAR
           </div>
           <div style="font-size:9px;color:#64748b;text-align:center">QR Terkunci Sesaat</div>
@@ -715,7 +733,7 @@ function ticketCardHTML(b) {
       ${isPendingPayment ? `
         <div class="pending-payment-box">
           <div class="pending-timer-row">
-            <span style="color:#f59e0b;font-weight:600">Selesaikan pembayaran dalam:</span>
+            <span style="color:#A65F70;font-weight:600">Selesaikan pembayaran dalam:</span>
             <span class="pending-timer-val" id="countdown-${bookingIdSafe}">10:00</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px">
@@ -760,7 +778,7 @@ function ticketCardHTML(b) {
             </div>
             <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:8px">
               <span>1. Disiapkan</span>
-              <span>2. Diantar Petugas</span>
+              <span>2. Diantar Petugas (${getCourierName(b)})</span>
               <span>3. Sampai di Kursi</span>
             </div>
           ` : ''}
@@ -806,7 +824,7 @@ function ticketCardHTML(b) {
       <!-- Tombol Aksi Tiket, Share QR & Pembatalan -->
       <div class="ticket-actions-grid">
         ${isReady ? `
-          <button type="button" class="btn btn-outline btn-sm" onclick="showFullscreenTicket('${bookingIdSafe}')"> Tampilan Layar Penuh</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="showFullscreenTicket('${bookingIdSafe}')" style="background:var(--lt-accent);background-image:none;color:var(--lt-accent-text);border:1px solid var(--lt-border)"> Tampilan Layar Penuh</button>
           <button type="button" class="btn-share-qr" onclick="openShareQrModal('${bookingIdSafe}')" title="Bagikan QR Code & Detail Tiket">
             <svg style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="18" cy="5" r="3"></circle>
@@ -820,7 +838,7 @@ function ticketCardHTML(b) {
           <button type="button" class="btn-inseat-order" onclick="orderFnbToMySeat('${bookingIdSafe}')">
              Pesan Makanan ke Kursi Saya (In-Seat Delivery)
           </button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="openCancelOptionModal('${bookingIdSafe}')">
+          <button type="button" class="btn btn-danger btn-sm" onclick="openCancelOptionModal('${bookingIdSafe}')" style="background:var(--lt-surface);background-image:none;color:var(--lt-text);border:1px solid var(--lt-border)">
              Batalkan Pesanan
           </button>
         ` : ''}
@@ -1715,17 +1733,28 @@ function openShareQrModal(bookingId) {
   }
 
   const modal = document.getElementById('shareQrModal');
-  if (modal) modal.classList.add('open');
+  if (modal) {
+    modal.style.display = '';
+    modal.removeAttribute('aria-hidden');
+    modal.classList.add('open');
+  }
 }
 
 function closeShareQrModal() {
   const modal = document.getElementById('shareQrModal');
-  if (modal) modal.classList.remove('open');
+  if (modal) {
+    modal.classList.remove('open', 'show', 'active');
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden', 'true');
+  }
   activeShareTicket = null;
 }
+window.closeShareQrModal = closeShareQrModal;
 
 document.getElementById('shareQrModal')?.addEventListener('click', e => {
-  if (e.target.id === 'shareQrModal') closeShareQrModal();
+  if (e.target.id === 'shareQrModal' || e.target.closest('.modal-close')) {
+    closeShareQrModal();
+  }
 });
 
 function trackShareClick(channel) {

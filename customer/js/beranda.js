@@ -123,7 +123,7 @@ function renderMovieCards() {
             <div class="movie-title" title="${m.title}">${m.title}</div>
             <div class="movie-meta">
               <span class="movie-genre" title="${m.genre}">${m.genre}</span>
-              <span style="font-weight:600;color:var(--text);font-size:11px">${m.duration}m</span>
+              <span style="font-weight:600;color:var(--lt-muted, var(--muted));font-size:11px">${m.duration}m</span>
             </div>
           </div>
         </div>`).join('') : '<div style="padding:16px;color:var(--muted);font-size:13px">Belum ada film sedang tayang</div>';
@@ -141,7 +141,7 @@ function renderMovieCards() {
             <div class="movie-title" title="${m.title}">${m.title}</div>
             <div class="movie-meta">
               <span class="movie-genre" title="${m.genre}">${m.genre}</span>
-              <span style="font-weight:600;color:var(--text);font-size:11px">${m.duration}m</span>
+              <span style="font-weight:600;color:var(--lt-muted, var(--muted));font-size:11px">${m.duration}m</span>
             </div>
             ${m.releaseDate ? `<div style="font-size:10px;color:var(--gold);margin-top:auto;padding-top:4px;font-weight:600"> ${new Date(m.releaseDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</div>` : ''}
           </div>
@@ -215,7 +215,7 @@ const partnerBanners = [
     title: 'Paket Bundling Popcorn XXI & Coca-Cola Spesial',
     subtitle: 'Hemat hingga Rp 35.000 untuk paket combo jumbo renyah langsung ambil di loket F&B bioskop',
     badge: ' F&B SPONSOR',
-    tagColor: '#ffd700',
+    tagColor: '#A65F70',
     image: 'https://images.unsplash.com/photo-1585647347483-22b66260dfff?auto=format&fit=crop&w=800&q=80',
     btnText: 'Pesan Snack',
     btnAction: "window.location.href='fnb.html'"
@@ -304,7 +304,7 @@ let genreFilter = 'all';
 function filterByGenre(genre, btn) {
   genreFilter = genre;
   document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
   renderMovieLists();
 }
 
@@ -351,9 +351,9 @@ function movieCardHTML(m, isComing) {
       <div class="movie-title" title="${m.title}">${m.title}</div>
       <div class="movie-meta">
         <span class="movie-genre" title="${m.genre}">${m.genre}</span>
-        <span style="font-weight:600;color:var(--text)">${m.duration}m</span>
+        <span style="font-weight:600;color:var(--lt-muted, var(--muted))">${m.duration}m</span>
       </div>
-      ${isComing && m.releaseDate ? `<div style="font-size:10px;color:var(--gold);margin-top:auto;padding-top:4px;font-weight:600"> ${new Date(m.releaseDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</div>` : ''}
+      ${isComing && m.releaseDate ? `<div style="font-size:10px;color:var(--lt-text, var(--text));margin-top:auto;padding-top:4px;font-weight:600"> ${new Date(m.releaseDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</div>` : ''}
     </div>
   </div>`;
 }
@@ -440,42 +440,47 @@ function showMovieDetail(movieId) {
   const modalContent = document.getElementById('movieModalContent');
   if (!modalContent) return;
 
+  const formattedRelease = m.releaseDate
+    ? new Date(m.releaseDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+    : 'Segera Hadir';
+
   modalContent.innerHTML = `
     <div class="md:flex md:flex-row max-h-[88vh] overflow-y-auto">
-      <!-- SISI KIRI: POSTER & BANNER INFO -->
-      <div class="relative md:w-5/12 flex-shrink-0 bg-black/40">
-        <img src="${m.poster}" alt="${m.title}" style="width:100%;height:260px;object-fit:cover;filter:brightness(0.7);"
-             class="md:h-72 md:rounded-tl-2xl"
-             onerror="this.src='https://picsum.photos/seed/${m.id}/480/280'"/>
-        <div class="absolute inset-0 bg-gradient-to-t from-[#10111a] via-black/40 to-transparent flex items-end p-4">
-          <div>
-            <span class="badge" style="background:${rb.bg};color:${rb.color};font-weight:800;font-size:11px;margin-bottom:6px">${rb.label}</span>
-            <div style="font-size:22px;font-weight:800;line-height:1.2;color:#fff">${m.title}</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:4px">${m.genre} · ${m.duration} mnt</div>
-          </div>
-        </div>
-        <button onclick="closeMovieModal()" style="position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.65);border:1px solid rgba(255,255,255,0.2);color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10"></button>
-
-        <!-- BATASAN USIA & CONTENT ADVISORY (TRANSPARAN UNTUK KELUARGA) -->
-        <div class="p-4 bg-white/[0.02] border-t border-b md:border-b-0 border-white/10">
-          <div class="flex items-center justify-between mb-2">
-            <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
-              <span>CONTENT ADVISORY & SENSOR</span>
+      <!-- SISI KIRI: POSTER & BANNER INFO DENGAN PALET MARUN-EMAS -->
+      <div class="relative md:w-5/12 flex-shrink-0 bg-[#16040A] flex flex-col">
+        <div class="relative w-full h-[260px] md:h-72 overflow-hidden flex-shrink-0">
+          <img src="${m.poster}" alt="${m.title}" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.72) contrast(1.05);"
+               onerror="this.src='https://picsum.photos/seed/${m.id}/480/280'"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1F070F] via-[#1F070F]/50 to-transparent flex items-end p-4">
+            <div class="w-full">
+              <span class="badge" style="background:${rb.bg};color:${rb.color};font-weight:800;font-size:11px;margin-bottom:6px;border:1px solid ${rb.color}40;display:inline-block">${rb.label}</span>
+              <div style="font-size:22px;font-weight:900;line-height:1.2;color:#FFF9EE;text-shadow:0 2px 10px rgba(0,0,0,0.9)">${m.title}</div>
+              <div style="font-size:12px;color:#E2C7A8;margin-top:4px;font-weight:500">${m.genre} · ${m.duration} mnt</div>
             </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded" style="background:${advisory.bg};color:${advisory.color};border:1px solid ${advisory.color}40">
+          </div>
+          <button onclick="closeMovieModal()" style="position:absolute;top:12px;right:12px;background:rgba(20,5,10,0.75);border:1px solid rgba(255,211,92,0.35);color:#FFF9EE;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:all 0.2s;" onmouseover="this.style.background='rgba(158,25,52,0.6)';this.style.transform='rotate(90deg)'" onmouseout="this.style.background='rgba(20,5,10,0.75)';this.style.transform='rotate(0deg)'">✕</button>
+        </div>
+
+        <!-- BATASAN USIA & CONTENT ADVISORY (TRANSPARAN & BERSIH) -->
+        <div class="p-4 border-t border-b md:border-b-0 flex-1" style="background:var(--lt-surface);border-color:var(--lt-border);color:var(--lt-text);">
+          <div class="flex items-center justify-between mb-2">
+            <div class="text-xs font-bold flex items-center gap-1.5 tracking-wider" style="color:var(--lt-text);">
+              <span>KLASIFIKASI USIA & SENSOR</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded" style="background:var(--lt-sub);color:var(--lt-text);border:1px solid var(--lt-border);">
               ${advisory.badge}
             </span>
           </div>
-          <div class="text-[11px] text-gray-300 font-medium mb-3">${advisory.label}</div>
+          <div class="text-[11px] font-medium mb-3" style="color:var(--lt-muted, var(--lt-text));">${advisory.label}</div>
           <div class="space-y-2">
             ${advisory.items.map(it => `
-              <div class="advisory-item-row">
+              <div class="advisory-item-row" style="background:var(--lt-sub);border:1px solid var(--lt-border);padding:7px 10px;border-radius:10px;">
                 <div class="flex-1">
                   <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-white">${it.tag}</span>
-                    <span class="text-[10px] text-amber-300 font-semibold px-1.5 py-0.2 rounded bg-amber-500/10">${it.level}</span>
+                    <span class="text-xs font-bold" style="color:var(--lt-text);">${it.tag}</span>
+                    <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded" style="background:var(--lt-surface);color:var(--lt-text);border:1px solid var(--lt-border);">${it.level}</span>
                   </div>
-                  <div class="text-[11px] text-gray-400 mt-0.5">${it.desc}</div>
+                  <div class="text-[11px] mt-0.5" style="color:var(--lt-muted, var(--lt-text));opacity:0.9">${it.desc}</div>
                 </div>
               </div>
             `).join('')}
@@ -483,58 +488,63 @@ function showMovieDetail(movieId) {
         </div>
       </div>
 
-      <!-- SISI KANAN: SINOPSIS ESENSIAL & INFORMASI FILM BEBAS SPOILER -->
-      <div class="p-5 md:p-6 md:w-7/12 flex flex-col justify-between">
+      <!-- SISI KANAN: INFORMASI ESENSIAL FILM SAJA (RINGKAS & FOKUS) -->
+      <div class="p-5 md:p-6 md:w-7/12 flex flex-col justify-between bg-gradient-to-b from-[#240811] to-[#17050B]">
         <div>
-          <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">
+          <!-- HEADER INFORMASI -->
+          <div class="flex items-center justify-between border-b border-[rgba(255,211,92,0.2)] pb-3 mb-4">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#A65F70] flex items-center gap-2">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#A65F70;box-shadow:0 0 8px #A65F70;"></span>
               ${isComing ? 'INFORMASI FILM SEGERA TAYANG' : 'SINOPSIS & DETAIL FILM'}
             </span>
-            ${m.releaseDate ? `<span class="text-[11px] font-semibold text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-full border border-sky-500/30">Tayang: ${new Date(m.releaseDate).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</span>` : ''}
+            ${m.releaseDate ? `<span class="text-[11px] font-bold text-[#A65F70] bg-[rgba(255,211,92,0.12)] px-3 py-1 rounded-full border border-[rgba(255,211,92,0.35)] shadow-sm">Tayang: ${formattedRelease}</span>` : ''}
           </div>
 
-          <!-- DETAIL SINOPSIS & KREDIT -->
+          <!-- KONTEN ESENSIAL FILM -->
           <div id="modalTabInfo">
-            <div style="font-size:13px;color:rgba(255,255,255,0.78);line-height:1.7;margin-bottom:16px">${m.synopsis}</div>
-            
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
-              <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;flex:1;min-width:110px">
-                <div style="font-size:10px;color:var(--muted);margin-bottom:3px">SUTRADARA</div>
-                <div style="font-size:13px;font-weight:600">${m.director || '–'}</div>
-              </div>
-              <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;flex:2;min-width:140px">
-                <div style="font-size:10px;color:var(--muted);margin-bottom:3px">PEMERAN / AKTOR UTAMA</div>
-                <div style="font-size:13px;font-weight:600">${m.cast || '–'}</div>
-              </div>
+            <!-- RINGKASAN CERITA / PREMIS -->
+            <div style="margin-bottom:18px">
+              <div style="font-size:11px;font-weight:700;color:#A65F70;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px">Sinopsis / Premis Cerita</div>
+              <p style="font-size:13.5px;color:#FFF9EE;line-height:1.75;background:rgba(13,3,6,0.35);padding:14px 16px;border-radius:12px;border:1px solid rgba(255,211,92,0.14);margin:0;letter-spacing:0.01em;">
+                ${m.synopsis || 'Sinopsis resmi untuk film ini akan segera diperbarui.'}
+              </p>
             </div>
 
-            <div style="display:flex;gap:8px;margin-bottom:18px">
-              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px 14px;flex:1">
-                <div style="font-size:10px;color:var(--muted)">DURASI & GENRE</div>
-                <div style="font-size:13px;font-weight:700;color:#fff">${m.duration} Menit · <span style="color:var(--gold)">${m.genre}</span></div>
+            <!-- KOTAK INFORMASI ESENSIAL (GENRE, DURASI, ESTIMASI RILIS) -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:10px;margin-bottom:18px">
+              <div style="background:rgba(36,8,17,0.85);border:1px solid rgba(255,211,92,0.25);border-radius:12px;padding:12px 14px;box-shadow:0 4px 12px rgba(0,0,0,0.35);">
+                <div style="font-size:10px;color:#E2C7A8;font-weight:600;letter-spacing:0.05em;margin-bottom:3px">GENRE FILM</div>
+                <div style="font-size:13.5px;font-weight:700;color:#A65F70">${m.genre}</div>
               </div>
-              ${isComing && m.releaseDate ? `<div style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);border-radius:10px;padding:10px 14px;text-align:center;flex:1">
-                <div style="font-size:10px;color:var(--muted)">ESTIMASI RILIS</div>
-                <div style="font-size:13px;font-weight:700;color:#3b82f6">${new Date(m.releaseDate).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div>
-              </div>` : ''}
-              ${!isComing ? `<div style="background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.25);border-radius:10px;padding:10px 14px;text-align:center;flex:1">
-                <div style="font-size:10px;color:var(--muted)">MULAI DARI</div>
-                <div style="font-size:16px;font-weight:700;color:var(--gold)">${LT.formatRp(m.price_base)}</div>
-              </div>` : ''}
+
+              <div style="background:rgba(36,8,17,0.85);border:1px solid rgba(255,211,92,0.25);border-radius:12px;padding:12px 14px;box-shadow:0 4px 12px rgba(0,0,0,0.35);">
+                <div style="font-size:10px;color:#E2C7A8;font-weight:600;letter-spacing:0.05em;margin-bottom:3px">DURASI PUTAR</div>
+                <div style="font-size:13.5px;font-weight:700;color:#FFF9EE">${m.duration} Menit</div>
+              </div>
+
+              ${isComing ? `
+              <div style="background:rgba(36,8,17,0.85);border:1px solid rgba(255,211,92,0.35);border-radius:12px;padding:12px 14px;box-shadow:0 4px 12px rgba(0,0,0,0.35);">
+                <div style="font-size:10px;color:#E2C7A8;font-weight:600;letter-spacing:0.05em;margin-bottom:3px">ESTIMASI RILIS</div>
+                <div style="font-size:13px;font-weight:800;color:#A65F70">${formattedRelease}</div>
+              </div>
+              ` : `
+              <div style="background:rgba(36,8,17,0.85);border:1px solid rgba(255,211,92,0.25);border-radius:12px;padding:12px 14px;box-shadow:0 4px 12px rgba(0,0,0,0.35);">
+                <div style="font-size:10px;color:#E2C7A8;font-weight:600;letter-spacing:0.05em;margin-bottom:3px">HARGA TIKET</div>
+                <div style="font-size:15px;font-weight:800;color:#A65F70">${LT.formatRp(m.price_base)}</div>
+              </div>
+              `}
             </div>
           </div>
         </div>
 
-        <!-- Tombol Aksi / Penutup Modal -->
-        ${!isComing ? `
-        <div class="pt-4 border-t border-white/10 mt-2">
-          <button class="btn btn-primary btn-full py-3.5 text-sm font-bold" onclick="handleBookingClick('${m.id}')"> Pilih Jadwal & Beli Tiket</button>
+        <!-- TOMBOL AKSI / PENUTUP MODAL PENGENALAN FILM -->
+        <div class="pt-4 border-t border-[rgba(255,211,92,0.2)] mt-2">
+          ${!isComing ? `
+            <button class="btn btn-movie-action-primary btn-full" onclick="handleBookingClick('${m.id}')">🎬 Pilih Jadwal & Beli Tiket</button>
+          ` : `
+            <button class="btn btn-movie-action-secondary btn-full" onclick="closeMovieModal()">Tutup Pengenalan Film</button>
+          `}
         </div>
-        ` : `
-        <div class="pt-4 border-t border-white/10 mt-2">
-          <button class="btn btn-outline btn-full py-3 text-sm font-semibold border-white/20 text-white hover:bg-white/10" onclick="closeMovieModal()">Tutup Pengenalan Film</button>
-        </div>
-        `}
       </div>
     </div>
   `;
@@ -566,8 +576,8 @@ function handleBookingClick(movieId) {
   }
 
   const ratingStr = (m.rating || '').toUpperCase();
-  // Hanya lewati jika SU (Semua Umur)
-  const isRestricted = ratingStr !== 'SU' && ratingStr !== 'SEMUA UMUR';
+  // Wajib memunculkan #ageWarningModal hanya untuk film 17+ atau 21+ (SU dan 13+ langsung lanjut)
+  const isRestricted = ratingStr.includes('17') || ratingStr.includes('21');
 
   if (isRestricted) {
     pendingBookingMovieId = movieId;
@@ -607,6 +617,22 @@ function openAgeWarningModal(movie) {
   if (msgEl) msgEl.textContent = messageText;
 
   modal.classList.add('open');
+  const isCrimson = document.documentElement.getAttribute('data-lt-theme') === 'crimson_noir'
+    || localStorage.getItem('layartix_theme_preset') === 'crimson_noir';
+  if (isCrimson) {
+    modal.querySelectorAll('.modal, .modal-header, .modal-body').forEach(box => {
+      box.style.setProperty('opacity', '1', 'important');
+      box.style.setProperty('backdrop-filter', 'none', 'important');
+      box.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
+      box.style.setProperty('filter', 'none', 'important');
+    });
+    modal.querySelectorAll('.modal-title, .modal-close, #ageModalMovieTitle, #ageModalRatingDesc, #ageModalMessage, .modal-body p').forEach(el => {
+      if (el.closest('#ageModalRatingBadge, .btn-outline, .btn-age-confirm')) return;
+      el.style.setProperty('color', '#0F2347', 'important');
+      el.style.setProperty('-webkit-text-fill-color', '#0F2347', 'important');
+      el.style.setProperty('opacity', '1', 'important');
+    });
+  }
 }
 
 function closeAgeWarningModal() {

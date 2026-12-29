@@ -74,7 +74,7 @@
 .time-pill:hover {
   background: rgba(230, 57, 70, 0.16);
   border-color: rgba(245, 194, 66, 0.45);
-  color: var(--gold, #ffd700);
+  color: var(--gold, #A65F70);
   transform: translateY(-2px);
   box-shadow: 0 4px 14px rgba(245, 194, 66, 0.18);
 }
@@ -83,7 +83,7 @@
 }
 .time-pill.selected {
   background: var(--btn-gold-gradient);
-  border-color: #FFD35C;
+  border-color: #A65F70;
   color: var(--text-dark-btn);
   box-shadow: 0 4px 16px rgba(245, 185, 46, 0.4), 0 0 15px rgba(255, 211, 92, 0.4);
   transform: translateY(-1px);
@@ -91,7 +91,7 @@
 }
 .time-pill.almost-full {
   border-color: rgba(251, 191, 36, 0.6);
-  color: #fbbf24;
+  color: #A65F70;
 }
 
 .date-tabs {

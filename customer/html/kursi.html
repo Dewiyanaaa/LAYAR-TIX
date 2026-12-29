@@ -13,11 +13,68 @@
       padding-bottom: 8px;
       -webkit-overflow-scrolling: touch;
     }
+    .seat.available {
+      background: rgba(37, 99, 235, 0.28) !important;
+      border: 1px solid #3b82f6 !important;
+      color: #eff6ff !important;
+    }
+    .seat.available:hover {
+      background: rgba(59, 130, 246, 0.5) !important;
+      border-color: #60a5fa !important;
+    }
+    .seat.selected {
+      background: #A65F70 !important;
+      border: 1px solid #A65F70 !important;
+      color: #19050A !important;
+      font-weight: 800 !important;
+    }
+    .seat.sold {
+      background: rgba(127, 29, 29, 0.45) !important;
+      border: 1px solid rgba(185, 28, 28, 0.35) !important;
+      color: rgba(255, 255, 255, 0.35) !important;
+      cursor: not-allowed !important;
+    }
     @media (min-width: 768px) {
       .screen { height: 44px; font-size: 13px; }
       .seat { max-width: 44px; min-width: 32px; font-size: 11px; }
     }
+    .seat-empty-slot {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      visibility: hidden;
+    }
+    .seat.accessible-seat.available {
+      border-color: #38bdf8 !important;
+      background: rgba(56, 189, 248, 0.16) !important;
+      color: #e0f2fe !important;
+    }
+    .seat.available {
+      background: rgba(37, 99, 235, 0.28) !important;
+      border: 1px solid #3b82f6 !important;
+      color: #eff6ff !important;
+    }
+    .seat.available:hover {
+      background: rgba(59, 130, 246, 0.5) !important;
+      border-color: #60a5fa !important;
+    }
+    .seat.selected {
+      background: #A65F70 !important;
+      border: 1px solid #A65F70 !important;
+      color: #19050A !important;
+      font-weight: 800 !important;
+    }
+    .seat.sold {
+      background: rgba(127, 29, 29, 0.45) !important;
+      border: 1px solid rgba(185, 28, 28, 0.35) !important;
+      color: rgba(255, 255, 255, 0.35) !important;
+      cursor: not-allowed !important;
+    }
+    @media (min-width: 768px) {
+      .seat-empty-slot { width: 32px; height: 32px; }
+    }
   </style>
+  <link rel="stylesheet" href="../css/moka-theme.css">
 </head>
 <body>
 <div class="app-frame">
@@ -34,8 +91,8 @@
         </button>
         <div class="header-logo" onclick="window.location.href='beranda.html'">LAYARTIX</div>
         <nav class="desktop-nav">
-          <a href="beranda.html" class="desktop-nav-link ">LayarTix Beranda</a>
-          <a href="fnb.html" class="desktop-nav-link ">LayarTix Kantin F&amp;B</a>
+          <a href="beranda.html" class="desktop-nav-link ">Beranda</a>
+          <a href="fnb.html" class="desktop-nav-link ">Pesan Makanan</a>
           <a href="tiket.html" class="desktop-nav-link ">Tiket Anda</a>
           <a href="akun.html" class="desktop-nav-link ">Akun</a>
         </nav>
@@ -72,7 +129,7 @@
             <!-- Physical Screen Frame Arc -->
             <div class="screen-arch-curve"></div>
           </div>
-          <div class="screen-label-3d">LAYAR BIOSKOP UTAMA (FRONT CURVED SCREEN)</div>
+          <div class="screen-label-3d">Layar</div>
         </div>
 
         <!-- Interactive Seats Theater Ground -->
@@ -82,36 +139,19 @@
           </div>
         </div>
 
-        <!-- Status & Ergonomic Heatmap Zones Legend -->
+        <!-- Status Legend (3 Warna Konsisten) -->
         <div class="legend" style="margin-top:16px;margin-bottom:12px">
           <div class="legend-item">
-            <div class="legend-box" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2)"></div>
+            <div class="legend-box" style="background:rgba(37,99,235,0.28);border:1px solid #3b82f6"></div>
             <span>Tersedia</span>
           </div>
           <div class="legend-item">
-            <div class="legend-box" style="background:var(--gold)"></div>
+            <div class="legend-box" style="background:#A65F70;border:1px solid #A65F70"></div>
             <span>Dipilih</span>
           </div>
           <div class="legend-item">
-            <div class="legend-box" style="background:rgba(239,68,68,0.3)"></div>
+            <div class="legend-box" style="background:rgba(127,29,29,0.45);border:1px solid rgba(185,28,28,0.35)"></div>
             <span>Terjual</span>
-          </div>
-        </div>
-
-        <!-- Ergonomic Heatmap Zone Indicators -->
-        <div class="heatmap-legend-bar">
-          <div style="font-weight:700;color:var(--text);margin-right:4px">ZONA ERGONOMI:</div>
-          <div class="heatmap-legend-item">
-            <div class="heatmap-dot" style="background:#f59e0b"></div>
-            <span style="color:#fde68a">Baris A-B: Zona Mendongak (Kuning)</span>
-          </div>
-          <div class="heatmap-legend-item">
-            <div class="heatmap-dot" style="background:#22c55e"></div>
-            <span style="color:#bbf7d0">Baris C-E: Zona Ideal / Sweet Spot Emas (Hijau)</span>
-          </div>
-          <div class="heatmap-legend-item">
-            <div class="heatmap-dot" style="background:#3b82f6"></div>
-            <span style="color:#bfdbfe">Baris F-G: Zona Santai Menyeluruh (Biru)</span>
           </div>
         </div>
 
@@ -125,14 +165,95 @@
             <div style="font-size:12px;color:var(--muted)">Total Pembayaran:</div>
             <div style="font-size:20px;font-weight:800;color:#fff" id="desktopTotalPrice">Rp 0</div>
           </div>
-          <button class="btn btn-primary" id="desktopContinueBtn" style="padding:14px 32px;border-radius:14px;opacity:0.4;pointer-events:none" onclick="goToFnb()">
-            Lanjut ke Bundling F&B →
-          </button>
         </div>
 
         <div style="text-align:center;font-size:12px;color:rgba(255,255,255,0.4);margin-top:14px">
           <span style="color:var(--gold);font-weight:600" id="seatTypeLabel">Regular</span> · Maksimal 10 kursi per transaksi
         </div>
+      </div>
+
+      <!-- BAGIAN PESAN MAKANAN LANGSUNG DI BAWAH DENAH KURSI -->
+      <div class="bg-[#12121a]/85 p-4 md:p-6 rounded-3xl border border-white/10 shadow-2xl mt-5 backdrop-blur-xl" id="inlineFnbSection">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 style="font-size:17px;font-weight:800;color:#FFF9EE;margin:0">Pesan Makanan</h2>
+            <p style="font-size:12px;color:#E2C7A8;margin-top:2px">Opsional. Pesanan diantar ke kursi 10 menit setelah film dimulai.</p>
+          </div>
+          <span style="font-size:11px;font-weight:700;color:#A65F70;background:rgba(255,211,92,0.12);border:1px solid rgba(255,211,92,0.3);padding:4px 10px;border-radius:999px">Kantin Bioskop</span>
+        </div>
+        <div id="inlineFnbGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- RINCIAN BIAYA (SPILL BILL) -->
+      <div class="bg-[#12121a]/90 p-4 md:p-6 rounded-3xl border border-[rgba(255,211,92,0.28)] shadow-2xl mt-5 backdrop-blur-xl" id="spillBillSection">
+        <h3 style="font-size:16px;font-weight:800;color:#A65F70;margin:0 0 12px 0">Rincian Biaya</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#E2C7A8">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <div style="font-weight:600;color:#FFF9EE">Tiket Bioskop</div>
+              <div style="font-size:11px;color:#E2C7A8" id="billSeatsDetail">Belum ada kursi dipilih</div>
+            </div>
+            <div style="font-weight:700;color:#FFF9EE;white-space:nowrap" id="billTicketSubtotal">Rp 0</div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <div style="font-weight:600;color:#FFF9EE">Makanan &amp; Minuman</div>
+              <div style="font-size:11px;color:#E2C7A8" id="billFnbDetail">Belum ada pesanan makanan</div>
+            </div>
+            <div style="font-weight:700;color:#FFF9EE;white-space:nowrap" id="billFnbSubtotal">Rp 0</div>
+          </div>
+
+          <div id="billDiscountRow" style="display:none;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <div style="font-weight:600;color:#34D399">Potongan Diskon</div>
+              <div style="font-size:11px;color:#E2C7A8" id="billDiscountDetail">-</div>
+            </div>
+            <div style="font-weight:700;color:#34D399;white-space:nowrap" id="billDiscountAmount">-Rp 0</div>
+          </div>
+
+          <div style="border-top:1px dashed rgba(255,211,92,0.25);padding-top:10px;margin-top:2px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:14px;font-weight:700;color:#FFF9EE">Total Akhir</span>
+            <span style="font-size:18px;font-weight:800;color:#A65F70" id="billGrandTotal">Rp 0</span>
+          </div>
+          <div style="font-size:11px;color:rgba(226,199,168,0.75)">
+            Pembatalan mandiri tersedia maksimal 2 jam sebelum jadwal tayang film dimulai.
+          </div>
+        </div>
+      </div>
+
+      <!-- VALIDASI UMUR NIK / BANTUAN TEMAN CUKUP UMUR -->
+      <div class="bg-[#12121a]/90 p-4 md:p-6 rounded-3xl border border-[rgba(255,211,92,0.28)] shadow-2xl mt-5 backdrop-blur-xl" id="ageValidationSection" style="display:none">
+        <div style="font-size:15px;font-weight:800;color:#A65F70;margin-bottom:6px" id="ageValidationTitle">Verifikasi Batas Usia</div>
+        <div style="font-size:12px;color:#E2C7A8;margin-bottom:10px" id="ageValidationDesc"></div>
+        <div id="friendHelpForm" style="display:none;flex-direction:column;gap:10px;margin-top:8px">
+          <input type="text" id="friendNameInput" placeholder="Nama Lengkap Teman Cukup Umur" oninput="validateAgeRequirement()" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,211,92,0.35);background:rgba(13,3,6,0.7);color:#FFF9EE;font-size:13px" />
+          <input type="text" id="friendNikInput" maxlength="16" inputmode="numeric" placeholder="16 Digit NIK Teman" oninput="validateAgeRequirement()" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,211,92,0.35);background:rgba(13,3,6,0.7);color:#FFF9EE;font-size:13px" />
+          <div style="font-size:11px;color:#E2C7A8" id="friendNikFeedback">Masukkan nama dan 16 digit NIK teman yang memenuhi batas usia film.</div>
+        </div>
+        <div id="perSeatNikSection" style="display:none;flex-direction:column;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(255,211,92,0.25)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <div style="font-size:12px;font-weight:700;color:#FFF9EE">Validasi NIK per Kursi Terpilih</div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="shareSeatNikLink()" style="font-size:11px;padding:5px 10px">Share / Bagikan Link Input NIK</button>
+          </div>
+          <div id="perSeatNikList" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+        <div id="multiSeatAgeBox" style="display:none;flex-direction:column;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(255,211,92,0.25)">
+          <div style="font-size:12px;font-weight:700;color:#FFF9EE">Pemesanan Rombongan (&gt;1 Kursi)</div>
+          <input type="text" id="linkedFriendNikInput" maxlength="16" inputmode="numeric" placeholder="Tautkan 16 Digit NIK Akun Teman (Opsional)" oninput="validateAgeRequirement()" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,211,92,0.3);background:rgba(13,3,6,0.7);color:#FFF9EE;font-size:12px" />
+          <div style="font-size:11px;color:#E2C7A8" id="linkedFriendFeedback"></div>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#FFF9EE;cursor:pointer">
+            <input type="checkbox" id="ktpPhysicalCheck" onchange="validateAgeRequirement()" style="margin-top:3px;width:16px;height:16px;accent-color:#A65F70;cursor:pointer" />
+            <span>Saya menyatakan setiap pemegang kursi memenuhi batas usia dan wajib menjalani pemeriksaan KTP/identitas fisik untuk setiap kursi di pintu studio.</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- TOMBOL LANJUT PEMBAYARAN DI BAGIAN PALING BAWAH -->
+      <div class="hidden md:flex justify-end mt-5">
+        <button class="btn btn-primary btn-full" id="desktopContinueBtn" style="padding:16px 32px;border-radius:14px;font-size:15px;font-weight:800;opacity:0.4;pointer-events:none" onclick="goToFnb()">
+          Lanjut Pembayaran
+        </button>
       </div>
 
     </div>
@@ -152,7 +273,7 @@
         <div class="seat-price-value" id="totalPriceDisplay">Rp 0</div>
       </div>
       <button class="btn btn-primary" id="continueBtn" style="padding:12px 20px;opacity:0.4;pointer-events:none" onclick="goToFnb()">
-        Lanjut →
+        Lanjut Pembayaran
       </button>
     </div>
   </div>

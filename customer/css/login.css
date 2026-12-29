@@ -9,13 +9,13 @@
   --bg-card: rgba(36, 8, 17, 0.92);
   --border-subtle: rgba(255, 211, 92, 0.22);
   --border-focus: rgba(255, 211, 92, 0.6);
-  --gold-primary: #FFD35C;
-  --rose-gold: #F5B92E;
+  --gold-primary: #A65F70;
+  --rose-gold: #A65F70;
   --crimson-start: #9E1934;
   --crimson-end: #5B0B1D;
   --text-main: #FFF9EE;
   --text-muted: #E2C7A8;
-  --btn-gold-grad: linear-gradient(135deg, #FFE07D 0%, #F5B92E 50%, #C98712 100%);
+  --btn-gold-grad: linear-gradient(135deg, #A65F70 0%, #A65F70 50%, #A65F70 100%);
 }
 
 * {
@@ -90,7 +90,7 @@ body {
   font-size: 34px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  background: linear-gradient(135deg, #ffffff 0%, #ffeaa7 30%, #ffd700 65%, #e63946 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #ffeaa7 30%, #A65F70 65%, #e63946 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;

@@ -1,0 +1,95 @@
+/* LayarTix Pure High-Contrast Monochrome (#FFFFFF & #000000) */
+html, body, .app-frame, .login-container, .auth-wrapper {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  color: #000000 !important;
+}
+
+body::before {
+  display: none !important;
+  background: none !important;
+}
+
+.app-header, .bottom-nav {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #000000 !important;
+}
+
+.app-header *, .bottom-nav * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.card, .movie-card, .event-card, .modal, .login-card, .auth-card, .genre-select,
+.menu-item-row, .wallet-card, .profile-card, .cinema-card, .fnb-card, .fnb-item,
+.ticket-card, .ticket-stub, .history-card, .seat-summary,
+#spillBillSection, #inlineFnbSection, #ageValidationSection, .chatbot-entry-card > div {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border: 1px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+button:not(:disabled), [type="button"]:not(:disabled), [type="submit"]:not(:disabled),
+.btn:not(:disabled), a.btn, .btn-primary, .tab.active, .desktop-nav-link.active {
+  background: #000000 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border: 1px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+button:not(:disabled):hover, .btn:not(:disabled):hover, a.btn:hover,
+.btn-outline, .badge, .filter-chip, .tab {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border: 1px solid #000000 !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border: 1px solid #000000 !important;
+}
+
+.hero-wrap, .movie-poster-wrap {
+  background: #000000 !important;
+  border: 1px solid #000000 !important;
+}
+
+.hero-overlay {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 60%, transparent 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.hero-overlay * {
+  color: #FFFFFF !important;
+}
+
+.movie-rating-badge {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #FFFFFF !important;
+}
+
+#heroWrap img, #heroSlides img, #nowPlayingList img, #comingSoonList img, #movieModal img,
+.movie-poster, .hero-slide img {
+  filter: none !important;
+}
+
+svg:not(footer svg):not([class*="footer"] svg) {
+  filter: grayscale(100%) contrast(125%) !important;
+}
+
+footer, footer *, [class*="footer"], [class*="footer"] * {
+  filter: none !important;
+}
+
+button:disabled, [aria-disabled="true"], [data-age-locked="true"], .is-age-locked {
+  opacity: 0.45 !important;
+  pointer-events: none !important;
+  cursor: not-allowed !important;
+}

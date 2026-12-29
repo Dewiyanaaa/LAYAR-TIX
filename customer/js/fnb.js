@@ -9,7 +9,7 @@ const isBundling = !!(session.selectedSeats && session.selectedSeats.length > 0)
 let selectedPaymentMethod = 'qris'; // 'qris' | 'va' | 'ewallet' | 'split'
 let selectedVA = { name: 'BCA', number: '8214 0812 3456 7890' };
 let selectedEwallet = 'GoPay';
-let splitCount = 3;
+let splitCount = isBundling ? Math.max(1, session.selectedSeats.length) : 2;
 let splitCollected = 0;
 let splitContributors = [];
 let checkoutCountdownTimer = null;
@@ -69,7 +69,7 @@ function autoSyncSeatInfo() {
     if (syncBadge) {
       syncBadge.textContent = 'Default Bioskop';
       syncBadge.style.background = 'rgba(255,215,0,0.15)';
-      syncBadge.style.color = '#ffd700';
+      syncBadge.style.color = '#A65F70';
     }
   }
 }
@@ -236,9 +236,9 @@ function calculateTotals() {
   const ticketTotal = isBundling ? (session.totalTicket || 0) : 0;
   const fnbTotal = getFnbSubtotal();
   const subtotal = ticketTotal + fnbTotal;
-  const tax = Math.round(subtotal * 0.1);
-  const grand = subtotal + tax;
-  return { ticketTotal, fnbTotal, subtotal, tax, grand };
+  const discount = isBundling ? (session.totalDiscount || 0) : 0;
+  const grand = Math.max(0, subtotal - discount);
+  return { ticketTotal, fnbTotal, subtotal, discount, tax: 0, grand };
 }
 
 function updateCartUI() {
@@ -479,7 +479,15 @@ function triggerEwalletDeepLink(name) {
 }
 
 function changeSplitCount(delta) {
-  splitCount = Math.max(2, Math.min(8, splitCount + delta));
+  const maxSeats = isBundling ? Math.max(1, session.selectedSeats.length) : 8;
+  if (isBundling) {
+    splitCount = maxSeats;
+    if (delta > 0 && typeof LT !== 'undefined' && typeof LT.toast === 'function') {
+      LT.toast(`Jumlah bagian Split Bill mengikuti jumlah kursi (${maxSeats} kursi)`, 'info', 2200);
+    }
+  } else {
+    splitCount = Math.max(2, Math.min(maxSeats, splitCount + delta));
+  }
   const el = document.getElementById('splitCountVal');
   if (el) el.textContent = splitCount;
   const { grand } = calculateTotals();
@@ -487,6 +495,12 @@ function changeSplitCount(delta) {
 }
 
 function initSplitTracker(grand) {
+  if (isBundling) {
+    splitCount = Math.max(1, session.selectedSeats.length);
+  }
+  const el = document.getElementById('splitCountVal');
+  if (el) el.textContent = splitCount;
+
   const cu = LT.getCurrentUser();
   const perPerson = Math.ceil(grand / splitCount);
   const tag = document.getElementById('splitPerPersonTag');
@@ -537,8 +551,8 @@ function renderSplitTracker(grand) {
           <span style="font-weight:600;color:${c.status === 'lunas' ? '#22c55e' : 'var(--text)'}">${c.name}</span>
         </div>
         <div style="text-align:right">
-          <span style="font-weight:700;color:${c.status === 'lunas' ? '#22c55e' : 'var(--muted)'}">${LT.formatRp(c.amount)}</span>
-          <span style="font-size:10px;display:block;color:${c.status === 'lunas' ? '#22c55e' : '#ef4444'}">${c.status === 'lunas' ? 'LUNAS' : 'Belum bayar'}</span>
+          <span style="font-weight:700;color:var(--lt-text, var(--text))">${LT.formatRp(c.amount)}</span>
+          <span style="font-size:10px;font-weight:700;display:block;color:var(--lt-text, var(--text))">${c.status === 'lunas' ? 'LUNAS' : 'Belum bayar'}</span>
         </div>
       </div>
     `).join('');
@@ -906,3 +920,15 @@ function downloadCheckoutQrPng() {
     LT.toast('Gagal mengunduh gambar QR. Silakan gunakan tangkapan layar.', 'warning', 3000);
   }
 }
+
+// Auto-sync F&B cart from kursi.html & jump to checkout when ?view=checkout
+(function syncInlineFnbCheckout() {
+  if (session && session.fnbCart && typeof cart !== 'undefined') {
+    Object.assign(cart, session.fnbCart);
+    if (typeof updateCartUI === 'function') updateCartUI();
+  }
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('view') === 'checkout' && typeof switchView === 'function') {
+    switchView('checkout');
+  }
+})();

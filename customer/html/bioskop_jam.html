@@ -170,7 +170,7 @@
 
     .time-pill.almost-full {
       border-color: rgba(245, 158, 11, 0.4);
-      color: #f59e0b;
+      color: #A65F70;
     }
 
     .date-tabs {
@@ -329,6 +329,7 @@
       flex-direction: column;
     }
   </style>
+  <link rel="stylesheet" href="../css/moka-theme.css">
 </head>
 
 <body>
@@ -346,8 +347,8 @@
         </button>
         <div class="header-logo" onclick="window.location.href='beranda.html'">LAYARTIX</div>
         <nav class="desktop-nav">
-          <a href="beranda.html" class="desktop-nav-link ">LayarTix Beranda</a>
-          <a href="fnb.html" class="desktop-nav-link ">LayarTix Kantin F&amp;B</a>
+          <a href="beranda.html" class="desktop-nav-link ">Beranda</a>
+          <a href="fnb.html" class="desktop-nav-link ">Pesan Makanan</a>
           <a href="tiket.html" class="desktop-nav-link ">Tiket Anda</a>
           <a href="akun.html" class="desktop-nav-link ">Akun</a>
         </nav>
@@ -450,9 +451,9 @@
 
       <!-- City badge -->
       <div style="padding:12px 16px;display:flex;align-items:center;gap:8px">
-        <span style="font-size:12px;color:var(--muted)"> Menampilkan bioskop di</span>
+        <span style="font-size:12px;color:var(--lt-text, var(--muted));opacity:1"> Menampilkan bioskop di</span>
         <button onclick="window.location.href='beranda.html'"
-          style="font-size:12px;font-weight:700;color:var(--gold);background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.2);border-radius:8px;padding:4px 10px;cursor:pointer;font-family:'Inter',sans-serif"
+          style="font-size:12px;font-weight:700;color:var(--lt-text);background:var(--lt-surface);border:1px solid var(--lt-border);border-radius:8px;padding:4px 10px;cursor:pointer;font-family:'Inter',sans-serif"
           id="cityDisplay">Pilih Kota</button>
       </div>
 
@@ -464,19 +465,6 @@
         <button class="seat-type-tab active" id="st-Regular" onclick="setSeatType('Regular',this)"> Regular</button>
         <button class="seat-type-tab" id="st-Premium" onclick="setSeatType('Premium',this)"> Premium</button>
         <button class="seat-type-tab" id="st-IMAX" onclick="setSeatType('IMAX',this)"> IMAX</button>
-      </div>
-
-      <!-- Live Search Mall / Bioskop -->
-      <div class="cinema-search-wrapper">
-        <div class="cinema-search-box">
-          <svg style="width:16px;height:16px;color:var(--gold);margin-right:8px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="cinemaSearchInput" class="cinema-search-input"
-                 placeholder="Cari nama mall atau bioskop yang menayangkan film ini..." autocomplete="off" />
-          <button type="button" id="cinemaSearchClearBtn" class="cinema-search-clear" onclick="clearCinemaSearch()" title="Hapus pencarian">&times;</button>
-        </div>
       </div>
 
       <!-- Cinemas list -->
@@ -531,22 +519,8 @@
   </div>
 </div>
 
-<!-- AGE WARNING MODAL -->
-<div class="age-modal-overlay" id="ageModal">
-  <div class="age-modal" id="ageModalBox">
-    <div class="age-icon"></div>
-    <div class="age-badge" id="ageBadge">17+</div>
-    <div class="age-title" id="ageTitle">BATAS USIA 17+</div>
-    <div class="age-text" id="ageText">Film ini hanya untuk penonton berusia 17 tahun ke atas.</div>
-    <div class="age-actions">
-      <button class="btn btn-primary" style="padding:14px;font-size:15px;border-radius:14px;width:100%" onclick="confirmAge()">
-         Saya Memenuhi Syarat – Lanjutkan
-      </button>
-      <button class="btn btn-outline" style="padding:12px;font-size:14px;border-radius:14px;width:100%" onclick="closeAgeModal()">
-        Kembali
-      </button>
-    </div>
-  </div>
+<!-- AGE WARNING MODAL (Disabled duplicate; main modal is in beranda.html) -->
+<div class="age-modal-overlay" id="ageModal" style="display:none !important" aria-hidden="true"></div>
 
   <script src="../../data.js"></script>
   <script src="../js/bioskop_jam.js"></script>
