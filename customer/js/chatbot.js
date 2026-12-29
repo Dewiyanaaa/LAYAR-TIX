@@ -24,6 +24,7 @@ const QUICK_CHIPS = [
    1️⃣  KAMUS LENGKAP SINGKATAN & TYPO BAHASA SEHARI-HARI
    ══════════════════════════════════════════════════════════ */
 const SHORTCUT_MAP = {
+  brp: 'berapa', gmn: 'gimana', batalin: 'batal', diskn: 'diskon', ttg: 'tentang',
   // Subjek & Orang
   'sy': 'saya', 'ak': 'saya', 'aku': 'saya', 'gw': 'saya', 'gua': 'saya', 'gue': 'saya', 'w': 'saya',
   'km': 'kamu', 'kmu': 'kamu', 'lu': 'kamu', 'loe': 'kamu', 'lo': 'kamu',
