@@ -402,6 +402,8 @@
   }
   .seat-summary {
     position: sticky;
+    left: auto;
+    transform: none;
     bottom: 0;
     z-index: 80;
     padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
