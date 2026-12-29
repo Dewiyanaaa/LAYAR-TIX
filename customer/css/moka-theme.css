@@ -132,3 +132,20 @@ html[data-lt-theme="amber_terracotta"] select {
     height: 20px !important;
   }
 }
+
+html .classic-ticket-card:not(#_),
+html .classic-ticket-card:not(#_) :is(.ticket-main-blue, .ticket-stub-cream) {
+  background: #082052 !important;
+}
+html[data-lt-theme="vintage"] .classic-ticket-card:not(#_),
+html[data-lt-theme="vintage"] .classic-ticket-card:not(#_) :is(.ticket-main-blue, .ticket-stub-cream) {
+  background: #F9DCE5 !important;
+}
+html[data-lt-theme="amber_terracotta"] .classic-ticket-card:not(#_),
+html[data-lt-theme="amber_terracotta"] .classic-ticket-card:not(#_) :is(.ticket-main-blue, .ticket-stub-cream) {
+  background: #FBF2E6 !important;
+}
+
+html .fnb-order-card:not(#_) { background: #0F2347 !important; color: #FFFFFF !important; }
+html[data-lt-theme="vintage"] .fnb-order-card:not(#_) { background: #7A3E52 !important; color: #FFFFFF !important; }
+html[data-lt-theme="amber_terracotta"] .fnb-order-card:not(#_) { background: #5A2E17 !important; color: #FFFFFF !important; }

@@ -6,7 +6,7 @@
 
 :root {
   --bg-main: var(--lt-bg, #F8F0E5);
-  --bg-card: rgba(36, 8, 17, 0.92);
+  --bg-card: rgba(8, 32, 82, 0.92);
   --border-subtle: rgba(255, 211, 92, 0.22);
   --border-focus: rgba(255, 211, 92, 0.6);
   --gold-primary: #A65F70;
@@ -66,7 +66,7 @@ body {
 
 /* Centered Elegant Glassmorphism Card with High Contrast */
 .auth-card {
-  background: rgba(36, 8, 17, 0.94);
+  background: rgba(8, 32, 82, 0.94);
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
   border: 1px solid rgba(255, 211, 92, 0.35);
@@ -74,7 +74,7 @@ body {
   padding: 40px 32px;
   box-shadow:
     0 32px 64px -16px rgba(0, 0, 0, 0.95),
-    0 0 40px rgba(158, 25, 52, 0.25),
+    0 0 40px rgba(8, 32, 82, 0.25),
     inset 0 1px 0 rgba(255, 211, 92, 0.15);
 }
 
@@ -317,7 +317,7 @@ body {
   width: 100%;
   padding: 14px 20px;
   background: var(--btn-gold-grad);
-  color: #19050A;
+  color: #082052;
   border: none;
   border-radius: 12px;
   font-size: 14.5px;

@@ -424,7 +424,7 @@ function renderList(containerId, bookings, fnbOrders, isActive) {
           <div class="fnb-progress-steps" style="font-size:12px;font-weight:600;opacity:1;">
             <span class="${statusInfo.step >= 1 ? 'fnb-step-active' : ''}">1. Disiapkan di Kantin</span>
             <span class="${statusInfo.step >= 2 ? 'fnb-step-active' : ''}">${o.deliveryType === 'in_seat' && statusInfo.courierName ? '2. Diantar Petugas (' + statusInfo.courierName + ')' : '2. Siap Diambil'}</span>
-            <span class="${statusInfo.step >= 3 ? 'fnb-step-done' : ''}">3. Sampai di Kursi</span>
+            <span class="${statusInfo.step >= 3 ? 'fnb-step-done' : ''}">${o.deliveryType === 'in_seat' ? '3. Sampai di Kursi' : '3. Sudah Diambil'}</span>
           </div>
         </div>
 
@@ -517,10 +517,6 @@ function renderList(containerId, bookings, fnbOrders, isActive) {
   }
 
   container.innerHTML = html;
-  if (typeof window.ltEnsureReadableText === 'function') {
-    requestAnimationFrame(window.ltEnsureReadableText);
-    setTimeout(window.ltEnsureReadableText, 0);
-  }
 
   // Generate QR mini untuk setiap tiket aktif secara aman (hanya jika sudah lunas / bukan pending)
   if (bookings && bookings.length > 0) {

@@ -8,7 +8,7 @@
   border-radius: 18px;
   overflow: hidden;
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(158, 25, 52, 0.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(8, 32, 82, 0.1);
 }
 .cinema-card:hover {
   background: var(--card-surface-hover);
@@ -108,7 +108,7 @@
   padding: 8px 14px;
   border-radius: 12px;
   border: 1px solid var(--border-gold-soft);
-  background: rgba(36, 8, 17, 0.6);
+  background: rgba(8, 32, 82, 0.6);
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 600;
@@ -123,7 +123,7 @@
   color: var(--text-primary);
 }
 .date-tab.active {
-  background: rgba(158, 25, 52, 0.35);
+  background: rgba(8, 32, 82, 0.35);
   border-color: var(--gold-light);
   color: var(--gold-light);
   box-shadow: 0 0 14px rgba(255, 211, 92, 0.25);
@@ -136,7 +136,7 @@
   padding: 8px 16px;
   border-radius: 10px;
   border: 1px solid var(--border-gold-soft);
-  background: rgba(36, 8, 17, 0.6);
+  background: rgba(8, 32, 82, 0.6);
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 600;
@@ -149,7 +149,7 @@
   color: var(--text-primary);
 }
 .seat-type-tab.active {
-  background: rgba(158, 25, 52, 0.35);
+  background: rgba(8, 32, 82, 0.35);
   border-color: var(--gold-light);
   color: var(--gold-light);
   box-shadow: 0 0 14px rgba(255, 211, 92, 0.25);

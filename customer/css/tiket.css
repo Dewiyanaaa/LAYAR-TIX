@@ -84,7 +84,6 @@
    ------------------------------------------------------------- */
 .ticket-main-blue {
   flex: 2.1;
-  background: linear-gradient(135deg, #2D0914 0%, #3D0D1C 50%, #20060E 100%);
   color: var(--text-primary);
   padding: 24px 22px;
   position: relative;
@@ -95,7 +94,7 @@
   border-bottom-left-radius: 18px;
   border: 1px solid rgba(255, 211, 92, 0.25);
   border-right: none;
-  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4), 0 0 25px rgba(158, 25, 52, 0.2);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4), 0 0 25px rgba(8, 32, 82, 0.2);
 }
 
 @media (max-width: 639px) {
@@ -265,7 +264,6 @@
    ------------------------------------------------------------- */
 .ticket-stub-cream {
   flex: 1;
-  background: linear-gradient(135deg, #1C050C 0%, #290812 100%);
   color: var(--text-primary);
   padding: 24px 20px;
   display: flex;
@@ -1212,3 +1210,52 @@
   padding: 18px 22px 22px;
 }
 
+
+.ticket-main-blue, .ticket-stub-cream { background: #082052; color: #FFFFFF; }
+html[data-lt-theme="vintage"] .ticket-main-blue,
+html[data-lt-theme="vintage"] .ticket-stub-cream { background: #F9DCE5; color: #2B1E1F; }
+html[data-lt-theme="amber_terracotta"] .ticket-main-blue,
+html[data-lt-theme="amber_terracotta"] .ticket-stub-cream { background: #FBF2E6; color: #231308; }
+
+/* Warna dasar .fnb-standalone-card per tema */
+html[data-lt-theme="crimson_noir"] .fnb-standalone-card,
+html[data-lt-theme="crimson_noir"] .fnb-standalone-card .fnb-progress-section,
+html[data-lt-theme="crimson_noir"] .fnb-standalone-card .fnb-section-wrap,
+html[data-lt-theme="crimson_noir"] .fnb-standalone-card .fnb-card-actions {
+  background: #F8F0E5 !important;
+  border-color: #082052 !important;
+}
+html[data-lt-theme="crimson_noir"] .fnb-standalone-card .fnb-card-header,
+html[data-lt-theme="crimson_noir"] .fnb-standalone-card .fnb-icon-badge {
+  background: #082052 !important;
+  color: #FFFFFF !important;
+  border-color: #082052 !important;
+}
+
+html[data-lt-theme="amber_terracotta"] .fnb-standalone-card,
+html[data-lt-theme="amber_terracotta"] .fnb-standalone-card .fnb-progress-section,
+html[data-lt-theme="amber_terracotta"] .fnb-standalone-card .fnb-section-wrap,
+html[data-lt-theme="amber_terracotta"] .fnb-standalone-card .fnb-card-actions {
+  background: #FBF2E6 !important;
+  border-color: #C45B17 !important;
+}
+html[data-lt-theme="amber_terracotta"] .fnb-standalone-card .fnb-card-header,
+html[data-lt-theme="amber_terracotta"] .fnb-standalone-card .fnb-icon-badge {
+  background: #F3DCC0 !important;
+  color: #231308 !important;
+  border-color: #C45B17 !important;
+}
+
+html[data-lt-theme="vintage"] .fnb-standalone-card,
+html[data-lt-theme="vintage"] .fnb-standalone-card .fnb-progress-section,
+html[data-lt-theme="vintage"] .fnb-standalone-card .fnb-section-wrap,
+html[data-lt-theme="vintage"] .fnb-standalone-card .fnb-card-actions {
+  background: #FFF9F4 !important;
+  border-color: #C99AA9 !important;
+}
+html[data-lt-theme="vintage"] .fnb-standalone-card .fnb-card-header,
+html[data-lt-theme="vintage"] .fnb-standalone-card .fnb-icon-badge {
+  background: #F9DCE5 !important;
+  color: #2B1E1F !important;
+  border-color: #C99AA9 !important;
+}

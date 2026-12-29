@@ -8,11 +8,11 @@
   /* ══════════════════════════════════════════════════════════
      PALET GLOBAL RESMI LAYARTIX (GELAP MARUN-EMAS BERDIMENSI)
      ══════════════════════════════════════════════════════════ */
-  --bg-void: #0D0306;                 /* Latar utama void maroon */
-  --bg-spotlight-warm: #9E1934;        /* Spotlight marun hangat */
-  --bg-spotlight-deep: #5B0B1D;        /* Spotlight marun dalam */
-  --card-surface: #240811;             /* Permukaan kartu & panel velvet wine */
-  --card-surface-hover: #2F0B17;       /* Permukaan kartu hover */
+  --bg-void: #082052;                 /* Latar utama void maroon */
+  --bg-spotlight-warm: #082052;        /* Spotlight marun hangat */
+  --bg-spotlight-deep: #082052;        /* Spotlight marun dalam */
+  --card-surface: #082052;             /* Permukaan kartu & panel velvet wine */
+  --card-surface-hover: #082052;       /* Permukaan kartu hover */
   --gold-glow: #A65F70;                /* Kilau emas lembut */
   --gold-warm: #A65F70;                /* Emas hangat utama */
   --gold-dark: #A65F70;                /* Emas dalam untuk gradasi */
@@ -32,13 +32,13 @@
   --status-cancelled: #FB7185;         /* Rose/coral batal/kedaluwarsa */
 
   /* Legacy & Framework Mappings */
-  --red: #9E1934;
+  --red: #082052;
   --gold: #A65F70;
   --gold2: #A65F70;
-  --dark: #0D0306;
-  --dark2: #19050A;
-  --dark3: #240811;
-  --card: #240811;
+  --dark: #082052;
+  --dark2: #082052;
+  --dark3: #082052;
+  --card: #082052;
   --border: rgba(255, 211, 92, 0.24);
   --text: #FFF9EE;
   --muted: #E2C7A8;
@@ -77,7 +77,7 @@ body::before {
   z-index: 0;
   background: 
     radial-gradient(circle 380px at 15% 20%, rgba(255, 211, 92, 0.06), transparent 70%),
-    radial-gradient(circle 420px at 85% 40%, rgba(158, 25, 52, 0.08), transparent 70%);
+    radial-gradient(circle 420px at 85% 40%, rgba(8, 32, 82, 0.08), transparent 70%);
   animation: ambientGlow 18s ease-in-out infinite alternate;
 }
 
@@ -631,7 +631,7 @@ body::before {
 }
 .btn-primary {
   background: linear-gradient(135deg, var(--gold-glow, #A65F70) 0%, var(--gold-warm, #A65F70) 50%, var(--gold-dark, #A65F70) 100%);
-  color: #19050A !important;
+  color: #082052 !important;
   font-weight: 800;
   border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 4px 16px rgba(245, 185, 46, 0.35);
@@ -639,14 +639,14 @@ body::before {
 .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 24px rgba(245, 185, 46, 0.55);
-  color: #0D0306 !important;
+  color: #082052 !important;
 }
 .btn-primary:active {
   transform: translateY(0);
 }
 .btn-gold {
   background: linear-gradient(135deg, var(--gold-glow, #A65F70) 0%, var(--gold-warm, #A65F70) 100%);
-  color: #19050A !important;
+  color: #082052 !important;
   font-weight: 800;
   border: none;
   box-shadow: 0 4px 16px rgba(245, 185, 46, 0.35);
@@ -656,7 +656,7 @@ body::before {
   box-shadow: 0 6px 20px rgba(245, 185, 46, 0.55);
 }
 .btn-outline {
-  background: rgba(36, 8, 17, 0.65);
+  background: rgba(8, 32, 82, 0.65);
   border: 1px solid var(--gold-border);
   color: var(--text-primary);
 }
@@ -704,7 +704,7 @@ body::before {
 /* Tombol Utama: "Pilih Jadwal & Beli Tiket" – Gradasi emas terang, teks marun gelap tegas */
 .btn-movie-action-primary {
   background: var(--btn-gold-gradient, linear-gradient(135deg, #A65F70 0%, #A65F70 50%, #A65F70 100%)) !important;
-  color: #19050A !important;
+  color: #082052 !important;
   font-size: 15px !important;
   font-weight: 800 !important;
   letter-spacing: 0.04em;
@@ -731,7 +731,7 @@ body::before {
 }
 .btn-movie-action-primary:hover {
   background: linear-gradient(135deg, #FFF0A0 0%, #A65F70 50%, #E0A30E 100%) !important;
-  color: #0D0306 !important;
+  color: #082052 !important;
   border-color: #A65F70 !important;
   transform: translateY(-3px);
   box-shadow:
@@ -756,7 +756,7 @@ body::before {
 
 /* Tombol Sekunder: "Tutup Pengenalan Film" – Outline emas pada latar marun gelap */
 .btn-movie-action-secondary {
-  background: rgba(36, 8, 17, 0.9) !important;
+  background: rgba(8, 32, 82, 0.9) !important;
   color: #A65F70 !important;
   font-size: 14px !important;
   font-weight: 700 !important;
@@ -772,7 +772,7 @@ body::before {
   transition: all 0.25s cubic-bezier(0.2, 0.8, 0.3, 1) !important;
 }
 .btn-movie-action-secondary:hover {
-  background: rgba(158, 25, 52, 0.35) !important;
+  background: rgba(8, 32, 82, 0.35) !important;
   border-color: #A65F70 !important;
   color: #FFF9EE !important;
   transform: translateY(-2px);
@@ -789,7 +789,7 @@ body::before {
 }
 .btn-movie-action-secondary:active {
   transform: translateY(0) scale(0.98);
-  background: rgba(91, 11, 29, 0.5) !important;
+  background: rgba(8, 32, 82, 0.5) !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
 }
 
@@ -857,7 +857,7 @@ option { background: var(--dark2); color: var(--text); }
   overflow-y: auto;
   transform: translateY(100%);
   transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
-  box-shadow: 0 -10px 45px rgba(0, 0, 0, 0.8), 0 0 35px rgba(158, 25, 52, 0.25);
+  box-shadow: 0 -10px 45px rgba(0, 0, 0, 0.8), 0 0 35px rgba(8, 32, 82, 0.25);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -872,7 +872,7 @@ option { background: var(--dark2); color: var(--text); }
   .modal {
     border-radius: 24px;
     transform: scale(0.92) translateY(20px);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 45px rgba(158, 25, 52, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 45px rgba(8, 32, 82, 0.3);
   }
   .modal-overlay.open .modal {
     transform: scale(1) translateY(0);
@@ -935,7 +935,7 @@ option { background: var(--dark2); color: var(--text); }
 .modal-footer {
   padding: 16px 24px;
   border-top: 1px solid rgba(255, 211, 92, 0.16);
-  background: rgba(13, 3, 6, 0.4);
+  background: rgba(8, 32, 82, 0.4);
 }
 
 /* ── TABS (ENHANCED MARUN-EMAS & TRANSITION) ── */
@@ -1235,7 +1235,7 @@ option { background: var(--dark2); color: var(--text); }
   width: 100%;
   appearance: none;
   -webkit-appearance: none;
-  background: rgba(36, 8, 17, 0.85);
+  background: rgba(8, 32, 82, 0.85);
   border: 1px solid var(--gold-border, rgba(255, 211, 92, 0.28));
   border-radius: 12px;
   padding: 11px 40px 11px 16px;
@@ -1257,7 +1257,7 @@ option { background: var(--dark2); color: var(--text); }
   box-shadow: 0 0 0 3px rgba(255, 211, 92, 0.2);
 }
 .genre-select option {
-  background: #19050A;
+  background: #082052;
   color: #FFF9EE;
   padding: 10px;
 }
