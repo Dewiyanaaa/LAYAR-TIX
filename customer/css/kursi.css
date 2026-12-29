@@ -396,6 +396,19 @@
 .seat-price-label { font-size: 11px; color: var(--text-secondary); }
 .seat-price-value { font-size: 19px; font-weight: 800; color: var(--gold-light); text-shadow: 0 0 10px rgba(255, 211, 92, 0.4); }
 
+@media (max-width: 767px) {
+  .seat-summary-row { justify-content: center; }
+  .seat-summary .seat-info,
+  .seat-summary .seat-price { display: none !important; }
+  .seat-summary #continueBtn {
+    flex: 0 0 auto;
+    width: min(100%, 280px);
+    min-height: 48px;
+    justify-content: center;
+    box-shadow: none !important;
+  }
+}
+
 @media (max-width: 480px) {
   html, body {
     overflow-x: hidden;
@@ -407,19 +420,6 @@
     bottom: 0;
     z-index: 80;
     padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  }
-  .seat-summary-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 10px 12px;
-  }
-  .seat-summary #continueBtn {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, 280px);
-    min-height: 48px;
-    justify-content: center;
-    box-shadow: none !important;
   }
 }
 
